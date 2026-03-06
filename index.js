@@ -2,7 +2,7 @@ const all = document.getElementById("all-btn");
 const interview = document.getElementById("int-btn");
 const reject = document.getElementById("rej-btn");
 
-const allSection = document.getElementById("all-cards");
+const allSection = document.getElementById("all-section");
 const interviewSection = document.getElementById("int-section");
 const rejectSection = document.getElementById("rej-section");
 const available = document.getElementById('available');
@@ -10,7 +10,6 @@ const available = document.getElementById('available');
  allSection.classList.remove('hidden');
  all.classList.add('active');
  all.classList.remove('inactive');
-//  available.innerText = allSection.children.length;
 
 document.getElementById("all-btn")
    .addEventListener("click",function(){
@@ -56,26 +55,27 @@ document.getElementById("rej-btn")
    
    /////////
      
-   document.getElementById('all-section')
+   document.getElementById('all-cards')
       .addEventListener("click",function(event){
        const click = event.target;
        const card = click.closest('.cards');
       
        const applyButtons = card.querySelector('.apply');
        if(click.classList.contains('interview')){
-           interviewSection.appendChild(card);
            applyButtons.innerText ='Interviewed';
+           interviewSection.appendChild(card);
            updateNumbers();
        }
        else if(click.classList.contains('reject')){
-           rejectSection.appendChild(card);
            applyButtons.innerText ='Rejected';
+           rejectSection.appendChild(card);
            updateNumbers();
        }
        else if(click.classList.contains('delete')){
            card.parentNode.removeChild(card);
            updateNumbers();
        }
+       event.stopPropagation();
       })
     ////
      const total = document.getElementById('total');
@@ -120,23 +120,7 @@ document.getElementById("button")
         if(rejectSection.children.length < 1){
             noJob.classList.remove('hidden');
         }
+        
     }
+    event.stopImmediatePropagation();
    })
-
-    // available.innerText = allSection.children.length;
-
-function show(){
-    // if (allSection.children.length === 0) {
-    //     noJob.classList.remove('hidden');
-    //     noJob.classList.add('hidden');
-    // }
-     if(interviewSection.children.length === 0){
-        noJob.classList.remove('hidden');
-    }
-    else if(rejectSection.children.length === 0){
-        noJob.classList.remove('hidden');
-    }
-}
-
-
-    
