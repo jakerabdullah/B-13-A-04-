@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker</title>
+
+     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        .active{
+            background-color: skyblue;
+            color: black;
+        }
+        .inactive{
+            background-color: white;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <section class="container mx-auto mt-10">
+        <h1 class="font-bold text-2xl">Job Application Tracker</h1>
+    <div class="grid grid-cols-3 gap-5 mt-5">
+        <div class="bg-base-200 p-5">
+            <p>Total</p>
+            <p id="total" class="font-bold">8</p>
+        </div>
+        <div class="bg-base-200 p-5">
+            <p>Interview</p>
+            <p id="total-int" class="text-red-600 font-bold">0</p>
+        </div>
+        <div class="bg-base-200 p-5">
+            <p>Rejected</p>
+            <p id="total-rej" class="text-green-400 font-bold">0</p>
+        </div>
+    </div>
+    </section>
+<!-- ///////////////////// -->
+    <section class="container mx-auto mt-10">
+        <div class="flex justify-between">
+        <div>
+            <h2 class="font-bold text-xl">Available Jobs</h2>
+        </div>
+        <div>
+            <p class="text-gray-600"><span id="available">8</span> jobs</p>
+        </div>
+    </div>
+    </section>
+     <!-- buttons////// -->
+    <div id="button" class="container mx-auto mt-7">
+        <button  id="all-btn" class="btn border border-amber-600 p-3 all">All</button>
+        <button  id="int-btn" class="btn border border-amber-600 p-3 interview">Interviewed</button>
+        <button  id="rej-btn" class="btn border border-amber-600 p-3 reject">Rejected</button>
+    </div>
+    <!-- all cards ////// -->
+    <main id="all-section">
+        <section id="all-cards" class="container mx-auto space-y-5 mt-7 hidden">
+         <div class="cards space-y-3 p-5 bg-base-200">
+            <div class="flex justify-between">
+                <h2 class="text-xl font-bold">Mobile First Corp</h2>
+                <button class="btn border border-gray-300 bg-base-200 rounded-full delete"><i class="fa-regular fa-trash-can pointer-events-none"></i></button>
+            </div>
+            <p class="text-gray-500">React Native Developer</p>
+            <p class="text-gray-500 mt-1.5 mb-3">Remote • Full-time • $130,000 - $175,000</p>
+            <button class="bg-sky-200 rounded-md p-2 font-bold apply">Not Applied</button>
+            <p class="text-gray-500">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+            <br>
+            <button class="btn border border-green-500 bg-green-500 bg-clip-text text-transparent p-2 interview">Interview</button>
+            <button class="btn border border-red-500 bg-red-500 bg-clip-text text-transparent p-2 reject">Reject</button>
+
+         </div>
+         <div class="cards space-y-3 p-5 bg-base-200">
+            <div class="flex justify-between">
+                <h2 class="text-xl font-bold">WebFlow Agency</h2>
+                <button class="btn border border-gray-300 bg-base-200 rounded-full delete"><i class="fa-regular fa-trash-can pointer-events-none"></i></button>
+            </div>
+            <p class="text-gray-500">Web Designer & Developer</p>
+            <p class="text-gray-500 mt-1.5 mb-3">Los Angeles, CA• Part-time •$80,000 - $120000</p>
+            <button class="bg-sky-200 rounded-md p-2 font-bold apply">Not Applied</button>
+            <p class="text-gray-500">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+            <br>
+            <button class="btn border border-green-500 bg-green-500 bg-clip-text text-transparent p-2 interview">Interview</button>
+            <button class="btn border border-red-500 bg-red-500 bg-clip-text text-transparent p-2 reject">Reject</button>
+
+         </div>
+         <div class="cards space-y-3 p-5 bg-base-200">
+            <div class="flex justify-between">
+                <h2 class="text-xl font-bold">TechCorp Industries</h2>
+                <button class="btn border border-gray-300 bg-base-200 rounded-full delete"><i class="fa-regular fa-trash-can pointer-events-none"></i></button>
+            </div>
+            <p class="text-gray-500">React Native Developer</p>
+            <p class="text-gray-500 mt-1.5 mb-3">Remote • Full-time • $130,000 - $175,000</p>
+            <button class="bg-sky-200 rounded-md p-2 font-bold apply">Not Applied</button>
+            <p class="text-gray-500">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+            <br>
+            <button class="btn border border-green-500 bg-green-500 bg-clip-text text-transparent p-2 interview">Interview</button>
+            <button class="btn border border-red-500 bg-red-500 bg-clip-text text-transparent p-2 reject">Reject</button>
+
+         </div>
+         <div class="cards space-y-3 p-5 bg-base-200">
+            <div class="flex justify-between">
+                <h2 class="text-xl font-bold">StartupXYZ</h2>
+                <button class="btn border border-gray-300 bg-base-200 rounded-full delete"><i class="fa-regular fa-trash-can pointer-events-none"></i></button>
+            </div>
+            <p class="text-gray-500">React Native Developer</p>
+            <p class="text-gray-500 mt-1.5 mb-3">Remote • Full-time • $130,000 - $175,000</p>
+            <button class="bg-sky-200 rounded-md p-2 font-bold apply">Not Applied</button>
+            <p class="text-gray-500">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+            <br>
+            <button class="btn border border-green-500 bg-green-500 bg-clip-text text-transparent p-2 interview">Interview</button>
+            <button class="btn border border-red-500 bg-red-500 bg-clip-text text-transparent p-2 reject">Reject</button>
+
+         </div>
+         <div class="cards space-y-3 p-5 bg-base-200">
+            <div class="flex justify-between">
+                <h2 class="text-xl font-bold">MegaCorp Solutions</h2>
+                <button class="btn border border-gray-300 bg-base-200 rounded-full delete"><i class="fa-regular fa-trash-can pointer-events-none"></i></button>
+            </div>
+            <p class="text-gray-500">React Native Developer</p>
+            <p class="text-gray-500 mt-1.5 mb-3">Remote • Full-time • $130,000 - $175,000</p>
+            <button class="bg-sky-200 rounded-md p-2 font-bold apply">Not Applied</button>
+            <p class="text-gray-500">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+            <br>
+            <button class="btn border border-green-500 bg-green-500 bg-clip-text text-transparent p-2 interview">Interview</button>
+            <button class="btn border border-red-500 bg-red-500 bg-clip-text text-transparent p-2 reject">Reject</button>
+
+         </div>
+         <div class="cards space-y-3 p-5 bg-base-200">
+            <div class="flex justify-between">
+                <h2 class="text-xl font-bold">Innovation Labs</h2>
+                <button class="btn border border-gray-300 bg-base-200 rounded-full delete"><i class="fa-regular fa-trash-can pointer-events-none"></i></button>
+            </div>
+            <p class="text-gray-500">React Native Developer</p>
+            <p class="text-gray-500 mt-1.5 mb-3">Remote • Full-time • $130,000 - $175,000</p>
+            <button class="bg-sky-200 rounded-md p-2 font-bold apply">Not Applied</button>
+            <p class="text-gray-500">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+            <br>
+            <button class="btn border border-green-500 bg-green-500 bg-clip-text text-transparent p-2 interview">Interview</button>
+            <button class="btn border border-red-500 bg-red-500 bg-clip-text text-transparent p-2 reject">Reject</button>
+
+         </div>
+         <div class="cards space-y-3 p-5 bg-base-200">
+            <div class="flex justify-between">
+                <h2 class="text-xl font-bold">CloudFirst Inc</h2>
+                <button class="btn border border-gray-300 bg-base-200 rounded-full delete"><i class="fa-regular fa-trash-can pointer-events-none"></i></button>
+            </div>
+            <p class="text-gray-500">React Native Developer</p>
+            <p class="text-gray-500 mt-1.5 mb-3">Remote • Full-time • $130,000 - $175,000</p>
+            <button class="bg-sky-200 rounded-md p-2 font-bold apply">Not Applied</button>
+            <p class="text-gray-500">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+            <br>
+            <button class="btn border border-green-500 bg-green-500 bg-clip-text text-transparent p-2 interview">Interview</button>
+            <button class="btn border border-red-500 bg-red-500 bg-clip-text text-transparent p-2 reject">Reject</button>
+
+         </div>
+         <div class="cards space-y-3 p-5 bg-base-200">
+            <div class="flex justify-between">
+                <h2 class="text-xl font-bold">DataViz Solutions</h2>
+                <button class="btn border border-gray-300 bg-base-200 rounded-full delete"><i class="fa-regular fa-trash-can pointer-events-none"></i></button>
+            </div>
+            <p class="text-gray-500">React Native Developer</p>
+            <p class="text-gray-500 mt-1.5 mb-3">Remote • Full-time • $130,000 - $175,000</p>
+            <button class="bg-sky-200 rounded-md p-2 font-bold apply">Not Applied</button>
+            <p class="text-gray-500">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+            <br>
+            <button class="btn border border-green-500 bg-green-500 bg-clip-text text-transparent p-2 interview">Interview</button>
+            <button class="btn border border-red-500 bg-red-500 bg-clip-text text-transparent p-2 reject">Reject</button>
+
+         </div>
+    </section>
+    
+
+    <section id="int-section" class="container mx-auto hidden space-y-4"></section>
+    <section id="rej-section" class="container mx-auto hidden space-y-4"></section>
+
+    </main>
+    <!-- no job section /////// -->
+    <section id="no-job" class="container mx-auto mt-7 mb-20 hidden">
+       <div class="flex justify-center items-center bg-base-200 p-25">
+            
+        <div class="space-y-3">
+            <div class="flex justify-center items-center">
+                <img src="./jobs.png" alt="">
+            </div>
+            <h2 class="text-xl font-bold text-center">No jobs available</h2>
+            <p class="text-gray-500 text-center">Check back soon for new job opportunities</p>
+        </div>
+       </div>
+    </section>
+
+
+    <script src="./index.js"></script>
+
+</body>
+</html>
